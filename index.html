@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meals Explorer - Glassmorphism UI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🍽️ Meals Explorer</h1>
+  </header>
+
+  <div class="controls">
+    <input id="searchInput" placeholder="🔍 Search meals by name or category..." />
+  </div>
+
+  <div id="loading">Loading delicious meals...</div>
+
+  <div class="pagination">
+    <button id="prevBtn">← Previous Page</button>
+    <span id="pageInfo"></span>
+    <button id="nextBtn">Next Page →</button>
+  </div>
+
+  <div id="mealsGrid" class="meals-grid"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
