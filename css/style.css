@@ -188,3 +188,62 @@ button:disabled {
     padding: 15px;
   }
 }
+
+.ingredients {
+  margin-top: 10px;
+}
+
+.ingredients h4 {
+  margin-bottom: 5px;
+}
+
+.ingredients ul {
+  padding-left: 18px;
+  font-size: 13px;
+  color: #444;
+}
+
+.links {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.links a {
+  text-decoration: none;
+  font-size: 13px;
+  color: #fff;
+  background: #111;
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+.ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.ing {
+  font-size: 11px;
+  background: #f3f3f3;
+  padding: 3px 8px;
+  border-radius: 12px;
+}
+
+.links {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+.links a {
+  font-size: 12px;
+  text-decoration: none;
+  color: #ff4d6d;
+  font-weight: 600;
+}
+
+.links a:hover {
+  text-decoration: underline;
+}

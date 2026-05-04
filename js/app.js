@@ -13,14 +13,13 @@ const pageInfo = document.getElementById("pageInfo");
 const prevBtn = document.getElementById("prevBtn");
 const nextBtn = document.getElementById("nextBtn");
 
-/* LOAD DATA */
+/* LOAD */
 async function load(page = 1) {
   try {
     loading.style.display = "block";
-    grid.innerHTML = ""; // clear while loading
+    grid.innerHTML = "";
 
     const res = await getMeals(page);
-
     const data = res.data;
 
     state.page = data.page;
@@ -52,9 +51,11 @@ function render() {
     const div = document.createElement("div");
     div.className = "meal-card";
 
+    const ingredients = getIngredients(meal).slice(0, 6);
+
     div.innerHTML = `
       <div class="meal-image" style="background-image:url('${meal.strMealThumb}')"></div>
-      
+
       <div class="meal-content">
         <h3>${meal.strMeal}</h3>
 
@@ -63,16 +64,32 @@ function render() {
           <span class="badge area">${meal.strArea || "N/A"}</span>
         </div>
 
-        <p>${meal.strInstructions?.substring(0, 80)}...</p>
+        <p>${getShortDescription(meal.strInstructions, 3)}</p>
+
+        <div class="ingredients">
+          ${ingredients.map(i => `<span class="ing">${i}</span>`).join("")}
+        </div>
+
+        <div class="links">
+          ${
+            meal.strYoutube
+              ? `<a href="${meal.strYoutube}" target="_blank" onclick="event.stopPropagation()">🎥 Video</a>`
+              : ""
+          }
+
+          ${
+            meal.strSource
+              ? `<a href="${meal.strSource}" target="_blank" onclick="event.stopPropagation()">🌐 Source</a>`
+              : ""
+          }
+        </div>
       </div>
     `;
 
-    div.onclick = () => {
+    /* CARD CLICK */
+    div.addEventListener("click", () => {
       window.location.href = `recipe.html?id=${meal.idMeal}`;
-    };
-
-    // animation delay (nice touch)
-    div.style.animationDelay = `${index * 0.05}s`;
+    });
 
     grid.appendChild(div);
   });
@@ -114,14 +131,4 @@ searchInput.addEventListener(
   }, 300)
 );
 
-/* SIMPLE DEBOUNCE (if not already) */
-function debounce(fn, delay) {
-  let timeout;
-  return (...args) => {
-    clearTimeout(timeout);
-    timeout = setTimeout(() => fn(...args), delay);
-  };
-}
-
-/* INIT */
 load(1);
