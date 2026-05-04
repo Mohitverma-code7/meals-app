@@ -1,0 +1,130 @@
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #eef2ff, #ffffff);
+  margin: 0;
+  padding: 20px;
+  color: #222;
+}
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  background: linear-gradient(90deg, #ff6a00, #ee0979);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Container */
+.container {
+  max-width: 900px;
+  margin: auto;
+}
+
+/* Back Button */
+.back-btn {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  text-decoration: none;
+  background: white;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  transform: translateY(-3px);
+}
+
+/* HERO CARD */
+.hero {
+  position: relative;
+  height: 320px;
+  border-radius: 20px;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  margin-bottom: 25px;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.75),
+    rgba(0,0,0,0.2)
+  );
+}
+
+.hero-content {
+  position: absolute;
+  bottom: 0;
+  padding: 20px;
+  color: white;
+}
+
+.hero-content h2 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.hero-content p {
+  opacity: 0.9;
+}
+
+/* SECTIONS */
+.section {
+  margin-top: 25px;
+}
+
+/* CARD STYLE BOX */
+.card {
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+  margin-bottom: 20px;
+}
+
+/* INGREDIENT GRID */
+.ingredients {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.ingredient {
+  background: white;
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  transition: 0.3s;
+}
+
+.ingredient:hover {
+  transform: translateY(-5px);
+}
+
+/* INSTRUCTIONS */
+.instructions {
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+/* LOADING / ERROR */
+#loading, #error {
+  text-align: center;
+  padding: 20px;
+  font-size: 16px;
+  color: #666;
+}
